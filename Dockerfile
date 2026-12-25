@@ -1,7 +1,7 @@
 # renovate: datasource=github-releases depName=NLnetLabs/unbound extractVersion=^release-(?<version>.*)$
 ARG UNBOUND_VERSION=1.26.1
 
-FROM alpine:3.25@sha256:deacde40308b959536d03736c06b3d40e090189155a25fe244ec5c606cf9dc2e AS build
+FROM alpine:3.25.1@sha256:deacde40308b959536d03736c06b3d40e090189155a25fe244ec5c606cf9dc2e AS build
 ARG UNBOUND_VERSION
 RUN apk add --no-cache \
     build-base \
@@ -24,7 +24,7 @@ RUN ./configure \
     && make -j"$(nproc)" \
     && make install DESTDIR=/tmp/install
 
-FROM alpine:3.25@sha256:deacde40308b959536d03736c06b3d40e090189155a25fe244ec5c606cf9dc2e
+FROM alpine:3.25.1@sha256:deacde40308b959536d03736c06b3d40e090189155a25fe244ec5c606cf9dc2e
 RUN apk add --no-cache \
     libevent \
     openssl \
